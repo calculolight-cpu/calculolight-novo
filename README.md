@@ -1,2 +1,2 @@
-# calculolight-novo
-Instalação limpa da plataforma Cálculo Light
+Cálculo Light instalação limpa
+login master@calculolight.com senha 123456
