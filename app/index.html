@@ -1,1 +1,602 @@
-<html><body><h1>App Cálculo Light</h1></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cálculo Light Sistemas</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --primary: #38bdf8;
+      --ok: #22c55e;
+      --warning: #f59e0b;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(165deg, #020617, #0f172a 45%, #111827);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px;
+    }
+
+    h1 { font-size: 1.6rem; }
+
+    .cover {
+      margin: 4px 0 14px;
+      border: 1px solid #223149;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 420px;
+      background: #020617;
+    }
+
+    .cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    p, .hint { color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    input, select, button {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1220;
+      color: #f8fafc;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    button {
+      border-color: #0284c7;
+      background: linear-gradient(180deg, #0ea5e9, #0284c7);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover { filter: brightness(1.08); }
+
+    .result {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-item {
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 10px;
+      background: #071022;
+    }
+
+    .value {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-top: 4px;
+    }
+
+    .scroll-table {
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid #223149;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 640px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #223149;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #bae6fd;
+      background: #0a162a;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:hover td {
+      background: #0b1a31;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #285d7d;
+      background: #0b1f2f;
+      color: #a5f3fc;
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+
+    .stack { display: grid; gap: 10px; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warning { color: var(--warning); }
+    .danger { color: var(--danger); }
+    .small { font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="card">
+      <div class="cover"><img src="./logo-capa.svg" alt="Capa Cálculo Light Sistemas" /></div>
+      <h1>Cálculo Light Sistemas</h1>
+      <p>
+        Estimador para pré-orçamento de esquadrias/vidro + catálogo de ferragens da linha Santa Marina/3000/Puxadores.
+      </p>
+      <div class="form-grid">
+        <div>
+          <label for="line">Linha do sistema</label>
+          <select id="line"></select>
+        </div>
+        <div>
+          <label for="width">Largura (m)</label>
+          <input id="width" type="number" step="0.01" min="0.1" value="2.00" />
+        </div>
+        <div>
+          <label for="height">Altura (m)</label>
+          <input id="height" type="number" step="0.01" min="0.1" value="1.20" />
+        </div>
+        <div>
+          <label for="qty">Quantidade</label>
+          <input id="qty" type="number" step="1" min="1" value="1" />
+        </div>
+        <div>
+          <label for="markup">Margem (%)</label>
+          <input id="markup" type="number" step="0.1" min="0" value="30" />
+        </div>
+        <div>
+          <button id="calculate">Calcular orçamento</button>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Catálogo de Ferragens (com busca por referência)</h2>
+      <p class="hint">Itens extraídos das páginas enviadas (21-35/35). Use filtro + preço unitário para cálculo rápido por ferragem.</p>
+      <div class="form-grid">
+        <div>
+          <label for="searchRef">Buscar (ref./descrição)</label>
+          <input id="searchRef" type="text" placeholder="Ex.: 1510, 3532, puxador, dobradiça" />
+        </div>
+        <div>
+          <label for="lineFilter">Filtrar por linha</label>
+          <select id="lineFilter">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div>
+          <label for="selectedRef">Referência selecionada</label>
+          <select id="selectedRef"></select>
+        </div>
+        <div>
+          <label for="hardwareUnitPrice">Preço unitário (R$)</label>
+          <input id="hardwareUnitPrice" type="number" min="0" step="0.01" value="0" />
+        </div>
+        <div>
+          <label for="hardwareQty">Quantidade</label>
+          <input id="hardwareQty" type="number" min="1" step="1" value="1" />
+        </div>
+        <div>
+          <button id="calcHardware">Calcular ferragem</button>
+        </div>
+        <div>
+          <button id="downloadCsv" type="button">Exportar catálogo (CSV)</button>
+        </div>
+        <div>
+          <label for="priceCsvFile">Importar CSV de preços</label>
+          <input id="priceCsvFile" type="file" accept=".csv,text/csv" />
+        </div>
+      </div>
+      <p id="priceStatus" class="small hint">Carregando catálogo e tabela de preços...</p>
+      <div id="csvValidation" class="small hint"></div>
+      <div class="result" id="hardwareResult" aria-live="polite"></div>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref.</th>
+              <th>Descrição</th>
+              <th>Linha</th>
+              <th>Preço unitário (CSV)</th>
+            </tr>
+          </thead>
+          <tbody id="hardwareTable"></tbody>
+        </table>
+      </div>
+      <p class="small warning">⚠️ Catálogo sem preços de fábrica nas imagens; o preço unitário deve ser informado manualmente.</p>
+      <p class="ok">✔ Busca por referência pronta para apoio comercial e conferência de componentes.</p>
+    </section>
+  </div>
+
+  <script>
+    const lineData = {
+      "Suprema": { baseM2: 680, profileFactor: 1.00 },
+      "Gold": { baseM2: 820, profileFactor: 1.08 },
+      "Linha 25": { baseM2: 630, profileFactor: 0.95 },
+      "Linha 30": { baseM2: 700, profileFactor: 1.00 },
+      "Linha 42": { baseM2: 910, profileFactor: 1.15 },
+      "Linha Integrada": { baseM2: 980, profileFactor: 1.18 },
+      "Fachada Atlanta": { baseM2: 1050, profileFactor: 1.22 },
+      "Fachada PV2": { baseM2: 1140, profileFactor: 1.28 },
+      "Vidro Temperado Completo": { baseM2: 760, profileFactor: 1.06 },
+      "Sistema Light Holder": { baseM2: 890, profileFactor: 1.12 }
+    };
+
+    let hardwareData = [];
+    const priceMap = new Map();
+    const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+    const lineSelect = document.getElementById("line");
+    const result = document.getElementById("result");
+    const hardwareTable = document.getElementById("hardwareTable");
+    const searchRef = document.getElementById("searchRef");
+    const lineFilter = document.getElementById("lineFilter");
+    const selectedRef = document.getElementById("selectedRef");
+    const hardwareResult = document.getElementById("hardwareResult");
+    const priceStatus = document.getElementById("priceStatus");
+    const priceCsvFile = document.getElementById("priceCsvFile");
+    const csvValidation = document.getElementById("csvValidation");
+
+    Object.entries(lineData).forEach(([name]) => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      lineSelect.appendChild(option);
+    });
+
+    function populateLineFilter() {
+      lineFilter.innerHTML = "<option value=''>Todas</option>";
+      [...new Set(hardwareData.map((item) => item.line))]
+        .sort((a, b) => a.localeCompare(b, "pt-BR"))
+        .forEach((line) => {
+          const option = document.createElement("option");
+          option.value = line;
+          option.textContent = line;
+          lineFilter.appendChild(option);
+        });
+    }
+
+    function setPriceStatus(message, className = "hint") {
+      priceStatus.className = `small ${className}`;
+      priceStatus.textContent = message;
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll("\"", "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function normalizeCatalog(rawCatalog) {
+      if (!Array.isArray(rawCatalog)) return [];
+      return rawCatalog
+        .map((item) => ({
+          ref: String(item?.ref ?? "").trim(),
+          desc: String(item?.desc ?? "").trim(),
+          line: String(item?.line ?? "").trim()
+        }))
+        .filter((item) => item.ref && item.desc && item.line);
+    }
+
+    function parsePriceCsv(text, knownRefs = new Set()) {
+      const rows = text
+        .split(/\r?\n/)
+        .map((line, index) => ({ line, index: index + 1 }))
+        .filter(({ line }) => line.trim().length > 0);
+
+      if (rows.length <= 1) return { validRows: [], invalidRows: [] };
+      const separator = rows[0].line.includes(";") ? ";" : ",";
+      const validRows = [];
+      const invalidRows = [];
+
+      rows.slice(1).forEach(({ line, index }) => {
+        const [refRaw = "", priceRaw = ""] = line.split(separator);
+        const ref = refRaw.trim().replace(/^"|"$/g, "");
+        const priceText = priceRaw.trim().replace(/^"|"$/g, "");
+        const price = Number(priceText.replace(",", "."));
+        const errors = [];
+
+        if (!ref) {
+          errors.push("Referência vazia");
+        }
+        if (!Number.isFinite(price)) {
+          errors.push("Preço inválido");
+        } else if (price < 0) {
+          errors.push("Preço negativo");
+        }
+        if (ref && knownRefs.size > 0 && !knownRefs.has(ref)) {
+          errors.push("Referência inexistente no catálogo");
+        }
+
+        if (errors.length > 0) {
+          invalidRows.push({ line: index, ref, priceText, errors });
+        } else {
+          validRows.push({ ref, price });
+        }
+      });
+
+      return { validRows, invalidRows };
+    }
+
+    function applyPriceData(priceRows) {
+      priceMap.clear();
+      const duplicateRefs = new Set();
+      priceRows.forEach(({ ref, price }) => {
+        if (Number.isFinite(price) && price >= 0) {
+          if (priceMap.has(ref)) duplicateRefs.add(ref);
+          priceMap.set(ref, price);
+        }
+      });
+      const duplicateSuffix = duplicateRefs.size > 0
+        ? ` (${duplicateRefs.size} referência(s) duplicada(s), último valor mantido)`
+        : "";
+      setPriceStatus(`Tabela de preços carregada: ${priceMap.size} referência(s).${duplicateSuffix}`, "ok");
+    }
+
+    function renderCsvValidationReport(invalidRows, sourceLabel) {
+      if (invalidRows.length === 0) {
+        csvValidation.className = "small ok";
+        csvValidation.textContent = `CSV válido (${sourceLabel}): nenhuma linha inválida encontrada.`;
+        return;
+      }
+
+      const previewRows = invalidRows
+        .slice(0, 20)
+        .map((row) => `<li>Linha ${row.line} (${escapeHtml(row.ref || "sem ref")}): ${escapeHtml(row.errors.join("; "))}</li>`)
+        .join("");
+      const extra = invalidRows.length > 20
+        ? `<p class="small warning">Mostrando 20 de ${invalidRows.length} linhas inválidas.</p>`
+        : "";
+
+      csvValidation.className = "small warning";
+      csvValidation.innerHTML = `
+        <strong>CSV com inconsistências (${sourceLabel}): ${invalidRows.length} linha(s) inválida(s).</strong>
+        <ul>${previewRows}</ul>
+        ${extra}
+      `;
+    }
+
+    function validateAndApplyPriceCsv(csvText, sourceLabel) {
+      const knownRefs = new Set(hardwareData.map((item) => item.ref));
+      const { validRows, invalidRows } = parsePriceCsv(csvText, knownRefs);
+      applyPriceData(validRows);
+      renderCsvValidationReport(invalidRows, sourceLabel);
+    }
+
+    async function loadCatalog() {
+      const response = await fetch("./catalog.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Falha ao carregar catálogo JSON (${response.status}).`);
+      }
+      const rawCatalog = await response.json();
+      const normalizedCatalog = normalizeCatalog(rawCatalog);
+      if (normalizedCatalog.length === 0) {
+        throw new Error("catalog.json está vazio ou inválido.");
+      }
+      hardwareData = normalizedCatalog;
+    }
+
+    async function loadInitialPrices() {
+      const response = await fetch("./prices.csv", { cache: "no-store" });
+      if (!response.ok) {
+        setPriceStatus("Arquivo prices.csv não encontrado. Use o import manual do CSV.", "warning");
+        return;
+      }
+      const csvText = await response.text();
+      validateAndApplyPriceCsv(csvText, "prices.csv");
+    }
+
+    function calculate() {
+      const line = lineSelect.value;
+      const width = Number(document.getElementById("width").value);
+      const height = Number(document.getElementById("height").value);
+      const qty = Number(document.getElementById("qty").value);
+      const markup = Number(document.getElementById("markup").value) / 100;
+
+      if (!line || width <= 0 || height <= 0 || qty <= 0 || markup < 0) {
+        result.innerHTML = "<p class='danger'>Preencha os campos com valores válidos.</p>";
+        return;
+      }
+
+      const { baseM2, profileFactor } = lineData[line];
+      const area = width * height;
+      const unitCost = area * baseM2 * profileFactor;
+      const subtotal = unitCost * qty;
+      const finalPrice = subtotal * (1 + markup);
+
+      result.innerHTML = `
+        <div class="result-item"><small>Área unitária</small><span class="value">${area.toFixed(2)} m²</span></div>
+        <div class="result-item"><small>Custo unitário</small><span class="value">${currency.format(unitCost)}</span></div>
+        <div class="result-item"><small>Subtotal (${qty} un.)</small><span class="value">${currency.format(subtotal)}</span></div>
+        <div class="result-item"><small>Preço final</small><span class="value">${currency.format(finalPrice)}</span></div>
+      `;
+    }
+
+    function renderHardwareTable(items) {
+      hardwareTable.innerHTML = "";
+      selectedRef.innerHTML = "";
+
+      items.forEach((item) => {
+        const csvPrice = priceMap.get(item.ref);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${item.ref}</strong></td>
+          <td>${item.desc}</td>
+          <td><span class="chip">${item.line}</span></td>
+          <td>${csvPrice !== undefined ? currency.format(csvPrice) : "<span class='warning'>—</span>"}</td>
+        `;
+        hardwareTable.appendChild(tr);
+
+        const opt = document.createElement("option");
+        opt.value = item.ref;
+        opt.textContent = `${item.ref} — ${item.desc}`;
+        selectedRef.appendChild(opt);
+      });
+
+      if (items.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td colspan='4' class='warning'>Nenhum item encontrado para este filtro.</td>";
+        hardwareTable.appendChild(tr);
+      }
+    }
+
+    function getFilteredHardware() {
+      const term = searchRef.value.trim().toLowerCase();
+      const selectedLine = lineFilter.value;
+      return hardwareData.filter((item) =>
+        (selectedLine ? item.line === selectedLine : true) &&
+        (
+          item.ref.toLowerCase().includes(term) ||
+          item.desc.toLowerCase().includes(term) ||
+          item.line.toLowerCase().includes(term)
+        )
+      );
+    }
+
+    function filterHardware() {
+      const filtered = getFilteredHardware();
+
+      renderHardwareTable(filtered);
+    }
+
+    function exportCatalogCsv() {
+      const data = getFilteredHardware();
+      const header = "referencia,descricao,linha,preco_csv";
+      const rows = data.map((item) =>
+        `"${item.ref.replaceAll("\"", "\"\"")}","${item.desc.replaceAll("\"", "\"\"")}","${item.line.replaceAll("\"", "\"\"")}","${(priceMap.get(item.ref) ?? "").toString().replaceAll("\"", "\"\"")}"`
+      );
+      const csv = [header, ...rows].join("\\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "catalogo-ferragens-calculo-light.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function calculateHardware() {
+      const ref = selectedRef.value;
+      const rawUnitPrice = document.getElementById("hardwareUnitPrice").value;
+      const typedPrice = Number(rawUnitPrice.replace(",", "."));
+      const qty = Number(document.getElementById("hardwareQty").value);
+      const item = hardwareData.find((h) => h.ref === ref);
+      const csvPrice = priceMap.get(ref);
+      const unitPrice = typedPrice > 0 ? typedPrice : (csvPrice ?? 0);
+
+      if (!item || !Number.isFinite(unitPrice) || unitPrice < 0 || !Number.isFinite(qty) || qty <= 0) {
+        hardwareResult.innerHTML = "<p class='danger'>Selecione uma referência válida e informe preço/quantidade válidos.</p>";
+        return;
+      }
+
+      const total = unitPrice * qty;
+      hardwareResult.innerHTML = `
+        <div class="result-item"><small>Referência</small><span class="value">${item.ref}</span><small>${item.desc}</small></div>
+        <div class="result-item"><small>Preço unitário</small><span class="value">${currency.format(unitPrice)}</span></div>
+        <div class="result-item"><small>Quantidade</small><span class="value">${qty}</span></div>
+        <div class="result-item"><small>Total ferragem</small><span class="value">${currency.format(total)}</span></div>
+      `;
+    }
+
+    document.getElementById("calculate").addEventListener("click", calculate);
+    document.getElementById("calcHardware").addEventListener("click", calculateHardware);
+    document.getElementById("downloadCsv").addEventListener("click", exportCatalogCsv);
+    searchRef.addEventListener("input", filterHardware);
+    lineFilter.addEventListener("change", filterHardware);
+    priceCsvFile.addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const csvText = await file.text();
+        validateAndApplyPriceCsv(csvText, file.name);
+        filterHardware();
+        calculateHardware();
+      } catch (error) {
+        setPriceStatus(`Erro ao importar CSV: ${error.message}`, "danger");
+      }
+    });
+    selectedRef.addEventListener("change", () => {
+      const ref = selectedRef.value;
+      const csvPrice = priceMap.get(ref);
+      if (csvPrice !== undefined) {
+        document.getElementById("hardwareUnitPrice").value = String(csvPrice);
+      }
+      calculateHardware();
+    });
+
+    calculate();
+    (async () => {
+      try {
+        await loadCatalog();
+        populateLineFilter();
+        await loadInitialPrices();
+        filterHardware();
+        calculateHardware();
+      } catch (error) {
+        setPriceStatus(`Erro ao carregar catálogo: ${error.message}`, "danger");
+        hardwareTable.innerHTML = "<tr><td colspan='4' class='danger'>Falha ao carregar catalog.json.</td></tr>";
+      }
+    })();
+  </script>
+</body>
+</html>

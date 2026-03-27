@@ -1,0 +1,36 @@
+<svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11121E"/>
+      <stop offset="100%" stop-color="#070811"/>
+    </linearGradient>
+    <linearGradient id="frameA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F5F8"/>
+      <stop offset="100%" stop-color="#8C8D95"/>
+    </linearGradient>
+    <linearGradient id="frameB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CFD0D6"/>
+      <stop offset="100%" stop-color="#7B7D86"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#fade)"/>
+
+  <path d="M230 510V285L350 180V510H230Z" fill="#0A0B14"/>
+  <path d="M290 510V320L390 230V510H290Z" fill="#0B0C16"/>
+  <path d="M350 510V360L440 280V510H350Z" fill="#0B0C16"/>
+
+  <path d="M230 285L350 180V225L255 307V510H230V285Z" fill="url(#frameA)"/>
+  <path d="M350 180V510H325V205L350 180Z" fill="#E4E5EA"/>
+
+  <path d="M290 320L390 230V270L315 338V510H290V320Z" fill="url(#frameB)"/>
+  <path d="M390 230V510H365V255L390 230Z" fill="#C8C9D0"/>
+
+  <path d="M350 360L440 280V315L375 375V510H350V360Z" fill="url(#frameB)"/>
+  <path d="M440 280V510H415V305L440 280Z" fill="#BDBFC8"/>
+
+  <rect x="230" y="510" width="210" height="25" fill="url(#frameB)"/>
+
+  <text x="400" y="635" text-anchor="middle" fill="#E6E7EB" font-size="66" font-family="Arial, Helvetica, sans-serif" letter-spacing="8">CÁLCULO LIGHT</text>
+  <text x="400" y="690" text-anchor="middle" fill="#D6D7DD" font-size="34" font-family="Arial, Helvetica, sans-serif" letter-spacing="10">SISTEMAS</text>
+</svg>

@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:up": "docker compose -f docker-compose.postgres.yml up -d",
+    "db:down": "docker compose -f docker-compose.postgres.yml down",
+    "db:migrate": "bash ./scripts/apply_migrations.sh",
+    "db:migrate:docker": "bash ./scripts/apply_migrations_docker.sh"
   },
   "dependencies": {
     "express": "^4.21.2",

@@ -1,0 +1,966 @@
+openapi: 3.0.3
+info:
+  title: Cálculo Light API
+  version: 1.0.0
+  description: >-
+    Contrato inicial para o sistema comercial de orçamentos, catálogo,
+    importação de preços, compras e plano de corte.
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Local
+security:
+  - bearerAuth: []
+tags:
+  - name: Auth
+  - name: Customers
+  - name: Typologies
+  - name: LineSystems
+  - name: Hardware
+  - name: Prices
+  - name: Quotes
+  - name: Purchases
+  - name: CutPlans
+  - name: Reports
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Login do usuário
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Autenticado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+  /customers:
+    get:
+      tags: [Customers]
+      summary: Lista clientes
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - in: query
+          name: search
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerListResponse'
+    post:
+      tags: [Customers]
+      summary: Cria cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerCreateRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+  /customers/{customerId}:
+    get:
+      tags: [Customers]
+      summary: Detalhe cliente
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+    patch:
+      tags: [Customers]
+      summary: Atualiza cliente
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerUpdateRequest'
+      responses:
+        '200':
+          description: Atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+  /typologies:
+    get:
+      tags: [Typologies]
+      summary: Lista tipologias
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TypologyListResponse'
+    post:
+      tags: [Typologies]
+      summary: Cria tipologia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TypologyCreateRequest'
+      responses:
+        '201':
+          description: Criada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TypologyResponse'
+  /line-systems:
+    get:
+      tags: [LineSystems]
+      summary: Lista linhas de sistema
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LineSystemListResponse'
+    post:
+      tags: [LineSystems]
+      summary: Cria linha de sistema
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LineSystemCreateRequest'
+      responses:
+        '201':
+          description: Criada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LineSystemResponse'
+  /hardware-items:
+    get:
+      tags: [Hardware]
+      summary: Lista ferragens
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: line
+          schema: { type: string }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HardwareListResponse'
+    post:
+      tags: [Hardware]
+      summary: Cria item de ferragem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HardwareCreateRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HardwareResponse'
+  /price-tables:
+    get:
+      tags: [Prices]
+      summary: Lista tabelas de preço
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceTableListResponse'
+    post:
+      tags: [Prices]
+      summary: Cria tabela de preço
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceTableCreateRequest'
+      responses:
+        '201':
+          description: Criada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceTableResponse'
+  /price-tables/{priceTableId}/items:
+    post:
+      tags: [Prices]
+      summary: Adiciona item na tabela de preço
+      parameters:
+        - $ref: '#/components/parameters/PriceTableId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceTableItemCreateRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceTableItemResponse'
+  /price-tables/{priceTableId}/import-csv:
+    post:
+      tags: [Prices]
+      summary: Importa CSV de preços
+      parameters:
+        - $ref: '#/components/parameters/PriceTableId'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '202':
+          description: Job de importação criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsvImportJobResponse'
+  /csv-import-jobs/{jobId}:
+    get:
+      tags: [Prices]
+      summary: Detalhe do job de importação
+      parameters:
+        - $ref: '#/components/parameters/JobId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsvImportJobResponse'
+  /quotes:
+    get:
+      tags: [Quotes]
+      summary: Lista orçamentos
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: customer_id
+          schema: { type: string, format: uuid }
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteListResponse'
+    post:
+      tags: [Quotes]
+      summary: Cria orçamento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteCreateRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+  /quotes/{quoteId}:
+    get:
+      tags: [Quotes]
+      summary: Detalhe orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+  /quotes/{quoteId}/items:
+    post:
+      tags: [Quotes]
+      summary: Adiciona item ao orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteItemCreateRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteItemResponse'
+  /quotes/{quoteId}/items/{itemId}/hardware:
+    post:
+      tags: [Quotes]
+      summary: Adiciona ferragem ao item de orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+        - $ref: '#/components/parameters/ItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteItemHardwareCreateRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteItemHardwareResponse'
+  /quotes/{quoteId}/recalculate:
+    post:
+      tags: [Quotes]
+      summary: Recalcula totais do orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      responses:
+        '200':
+          description: Recalculado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+  /quotes/{quoteId}/submit:
+    post:
+      tags: [Quotes]
+      summary: Envia orçamento para análise
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      responses:
+        '200':
+          description: Atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+  /quotes/{quoteId}/approve:
+    post:
+      tags: [Quotes]
+      summary: Aprova orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      responses:
+        '200':
+          description: Aprovado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+  /quotes/{quoteId}/reject:
+    post:
+      tags: [Quotes]
+      summary: Reprova orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      responses:
+        '200':
+          description: Reprovado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+  /quotes/{quoteId}/pdf:
+    get:
+      tags: [Quotes]
+      summary: Gera PDF do orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      responses:
+        '200':
+          description: PDF
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+  /quotes/{quoteId}/purchase-list:
+    post:
+      tags: [Purchases]
+      summary: Gera lista de compra a partir do orçamento
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      responses:
+        '201':
+          description: Criada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseListResponse'
+  /purchase-lists/{purchaseListId}:
+    get:
+      tags: [Purchases]
+      summary: Detalhe lista de compra
+      parameters:
+        - $ref: '#/components/parameters/PurchaseListId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseListResponse'
+    patch:
+      tags: [Purchases]
+      summary: Atualiza status da lista de compra
+      parameters:
+        - $ref: '#/components/parameters/PurchaseListId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [draft, approved, ordered, received]
+      responses:
+        '200':
+          description: Atualizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseListResponse'
+  /quotes/{quoteId}/cut-plan/generate:
+    post:
+      tags: [CutPlans]
+      summary: Gera plano de corte
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [material_type, bar_length_mm, algorithm_version]
+              properties:
+                material_type:
+                  type: string
+                bar_length_mm:
+                  type: integer
+                algorithm_version:
+                  type: string
+      responses:
+        '201':
+          description: Gerado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CutPlanResponse'
+  /cut-plans/{cutPlanId}:
+    get:
+      tags: [CutPlans]
+      summary: Detalhe plano de corte
+      parameters:
+        - $ref: '#/components/parameters/CutPlanId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CutPlanResponse'
+  /reports/commercial-summary:
+    get:
+      tags: [Reports]
+      summary: Resumo comercial
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      quote_count:
+                        type: integer
+                      approved_count:
+                        type: integer
+                      conversion_rate:
+                        type: number
+                      total_sold:
+                        type: number
+  /reports/margin-by-line:
+    get:
+      tags: [Reports]
+      summary: Margem por linha de sistema
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        line_name: { type: string }
+                        margin_percent: { type: number }
+  /reports/purchase-forecast:
+    get:
+      tags: [Reports]
+      summary: Previsão de compras
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ref_code: { type: string }
+                        description: { type: string }
+                        total_qty: { type: number }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Page:
+      in: query
+      name: page
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      in: query
+      name: page_size
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    CustomerId:
+      in: path
+      name: customerId
+      required: true
+      schema: { type: string, format: uuid }
+    QuoteId:
+      in: path
+      name: quoteId
+      required: true
+      schema: { type: string, format: uuid }
+    ItemId:
+      in: path
+      name: itemId
+      required: true
+      schema: { type: string, format: uuid }
+    PriceTableId:
+      in: path
+      name: priceTableId
+      required: true
+      schema: { type: string, format: uuid }
+    JobId:
+      in: path
+      name: jobId
+      required: true
+      schema: { type: string, format: uuid }
+    PurchaseListId:
+      in: path
+      name: purchaseListId
+      required: true
+      schema: { type: string, format: uuid }
+    CutPlanId:
+      in: path
+      name: cutPlanId
+      required: true
+      schema: { type: string, format: uuid }
+  schemas:
+    Meta:
+      type: object
+      properties:
+        page: { type: integer }
+        page_size: { type: integer }
+        total: { type: integer }
+    Error:
+      type: object
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: { type: object, additionalProperties: true }
+    User:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        role: { type: string }
+    Company:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+    LoginResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            token: { type: string }
+            user: { $ref: '#/components/schemas/User' }
+            company: { $ref: '#/components/schemas/Company' }
+        error: { $ref: '#/components/schemas/Error' }
+    Customer:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        type: { type: string, enum: [pf, pj] }
+        name: { type: string }
+        document: { type: string }
+        email: { type: string }
+        phone: { type: string }
+    CustomerCreateRequest:
+      type: object
+      required: [type, name]
+      properties:
+        type: { type: string, enum: [pf, pj] }
+        name: { type: string }
+        document: { type: string }
+        email: { type: string }
+        phone: { type: string }
+    CustomerUpdateRequest:
+      type: object
+      properties:
+        name: { type: string }
+        document: { type: string }
+        email: { type: string }
+        phone: { type: string }
+    CustomerResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/Customer' }
+        error: { $ref: '#/components/schemas/Error' }
+    CustomerListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Customer' }
+        meta: { $ref: '#/components/schemas/Meta' }
+        error: { $ref: '#/components/schemas/Error' }
+    Typology:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        name: { type: string }
+        category: { type: string }
+        calculation_formula: { type: object, additionalProperties: true }
+    TypologyCreateRequest:
+      type: object
+      required: [code, name, category]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        category: { type: string }
+        default_width_m: { type: number }
+        default_height_m: { type: number }
+        calculation_formula: { type: object, additionalProperties: true }
+    TypologyResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/Typology' }
+    TypologyListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Typology' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    LineSystem:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        base_m2_value: { type: number }
+        profile_factor: { type: number }
+    LineSystemCreateRequest:
+      type: object
+      required: [name, base_m2_value, profile_factor]
+      properties:
+        name: { type: string }
+        base_m2_value: { type: number }
+        profile_factor: { type: number }
+    LineSystemResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/LineSystem' }
+    LineSystemListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/LineSystem' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    HardwareItem:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        ref_code: { type: string }
+        description: { type: string }
+        line_name: { type: string }
+        unit: { type: string }
+    HardwareCreateRequest:
+      type: object
+      required: [ref_code, description, line_name]
+      properties:
+        ref_code: { type: string }
+        description: { type: string }
+        line_name: { type: string }
+        unit: { type: string }
+    HardwareResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/HardwareItem' }
+    HardwareListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/HardwareItem' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    PriceTable:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        supplier_id: { type: string, format: uuid, nullable: true }
+        valid_from: { type: string, format: date }
+        valid_to: { type: string, format: date, nullable: true }
+        status: { type: string, enum: [draft, active, archived] }
+    PriceTableCreateRequest:
+      type: object
+      required: [name, valid_from]
+      properties:
+        name: { type: string }
+        supplier_id: { type: string, format: uuid }
+        valid_from: { type: string, format: date }
+        valid_to: { type: string, format: date }
+        status: { type: string, enum: [draft, active, archived] }
+    PriceTableResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/PriceTable' }
+    PriceTableListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/PriceTable' }
+    PriceTableItem:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        ref_code_snapshot: { type: string }
+        unit_price: { type: number }
+        min_qty: { type: number }
+    PriceTableItemCreateRequest:
+      type: object
+      required: [ref_code_snapshot, unit_price]
+      properties:
+        ref_code_snapshot: { type: string }
+        hardware_item_id: { type: string, format: uuid }
+        unit_price: { type: number }
+        min_qty: { type: number }
+        lead_time_days: { type: integer }
+    PriceTableItemResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/PriceTableItem' }
+    CsvImportJob:
+      type: object
+      properties:
+        job_id: { type: string, format: uuid }
+        status: { type: string, enum: [processing, done, failed, partial] }
+        total_rows: { type: integer }
+        valid_rows: { type: integer }
+        invalid_rows: { type: integer }
+        error_report_json:
+          type: array
+          items:
+            type: object
+            properties:
+              line: { type: integer }
+              ref: { type: string }
+              errors:
+                type: array
+                items: { type: string }
+    CsvImportJobResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/CsvImportJob' }
+    Quote:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        quote_number: { type: integer }
+        version: { type: integer }
+        status: { type: string }
+        subtotal: { type: number }
+        total_value: { type: number }
+    QuoteCreateRequest:
+      type: object
+      required: [project_id, customer_id]
+      properties:
+        project_id: { type: string, format: uuid }
+        customer_id: { type: string, format: uuid }
+        valid_until: { type: string, format: date }
+        notes: { type: string }
+    QuoteResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/Quote' }
+    QuoteListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Quote' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    QuoteItem:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        description: { type: string }
+        width_m: { type: number }
+        height_m: { type: number }
+        quantity: { type: number }
+        unit_price: { type: number }
+        line_total: { type: number }
+    QuoteItemCreateRequest:
+      type: object
+      required: [description, quantity]
+      properties:
+        sequence: { type: integer }
+        line_system_id: { type: string, format: uuid }
+        typology_id: { type: string, format: uuid }
+        description: { type: string }
+        width_m: { type: number }
+        height_m: { type: number }
+        quantity: { type: number }
+        markup_percent: { type: number }
+    QuoteItemResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/QuoteItem' }
+    QuoteItemHardwareCreateRequest:
+      type: object
+      required: [quantity]
+      properties:
+        hardware_item_id: { type: string, format: uuid }
+        ref_code_snapshot: { type: string }
+        description_snapshot: { type: string }
+        quantity: { type: number }
+        unit_price: { type: number }
+    QuoteItemHardwareResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            quote_item_id: { type: string, format: uuid }
+            ref_code_snapshot: { type: string }
+            quantity: { type: number }
+            unit_price: { type: number }
+            line_total: { type: number }
+    PurchaseList:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        quote_id: { type: string, format: uuid }
+        status: { type: string, enum: [draft, approved, ordered, received] }
+    PurchaseListResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/PurchaseList' }
+    CutPlan:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        quote_id: { type: string, format: uuid }
+        status: { type: string, enum: [draft, generated, approved] }
+        waste_percent: { type: number }
+    CutPlanResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/CutPlan' }

@@ -1,0 +1,627 @@
+[
+  {
+    "ref": "1321-135",
+    "desc": "Suporte cantoneira com miolo (inferior/superior) com ângulo 135º",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1322",
+    "desc": "Suporte cantoneira para união de dois vidros",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1322-135",
+    "desc": "Suporte cantoneira para união de dois vidros com ângulo 135º",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1323",
+    "desc": "Suporte sem miolo para união intermediária de quatro vidros",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1326",
+    "desc": "Suporte para fixação de vidro fixo no trilho",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1329",
+    "desc": "Suporte de centro",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1333",
+    "desc": "Suporte com miolo para união de dois vidros com contravento à DIREITA",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1334",
+    "desc": "Suporte com miolo para união de dois vidros com contravento à ESQUERDA",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1335",
+    "desc": "Trinco sem miolo",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1335-A",
+    "desc": "Trinco com miolo",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1335-C",
+    "desc": "Contra trinco para 1335",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1335-M",
+    "desc": "Mini trinco",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1336-D",
+    "desc": "Trinco de canto DIREITO",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1336-E",
+    "desc": "Trinco de canto ESQUERDO",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1401",
+    "desc": "Batente simples",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1402",
+    "desc": "Suporte com batente para fixação em bandeira",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1502",
+    "desc": "Trinco inferior com miolo",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1504",
+    "desc": "Contra fechadura para fechadura 1520",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1504-A",
+    "desc": "Espelho com batente para fechadura 1520",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1505",
+    "desc": "Espelho sem batente para fechadura 1520",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1510",
+    "desc": "Fechadura bico de papagaio com abas",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1510-JD",
+    "desc": "Fechadura bico de papagaio DIREITA para janela",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1510-JE",
+    "desc": "Fechadura bico de papagaio ESQUERDA para janela",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1511",
+    "desc": "Contra fechadura para fechadura 1510",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1511-A",
+    "desc": "Espelho para fechadura 1510 com abas",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1511-B",
+    "desc": "Espelho para fechadura 1510 sem abas",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1511-JD",
+    "desc": "Contra fechadura para fechadura 1510-JE",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1511-JE",
+    "desc": "Contra fechadura para fechadura 1510-JD",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1519",
+    "desc": "Trinco inferior",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1520",
+    "desc": "Fechadura para porta de bater",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1520-T",
+    "desc": "Fechadura para porta de bater com chave tetra",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1523",
+    "desc": "Trinco para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1523-PR",
+    "desc": "Trinco de pressão para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1523-M",
+    "desc": "Mini trinco para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1524",
+    "desc": "Contra trinco com batente para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1524 (sem aba)",
+    "desc": "Contra trinco sem batente para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1524-M",
+    "desc": "Mini contra trinco sem batente para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1524-MP",
+    "desc": "Mini contra trinco de pressão para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1525",
+    "desc": "Contra trinco DIREITO para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1526",
+    "desc": "Contra trinco ESQUERDO para basculante",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1529",
+    "desc": "Trinco para porta de bater",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1529-B",
+    "desc": "Trinco para porta de banheiro público",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1530",
+    "desc": "Contra trinco para trinco 1529",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1530-A",
+    "desc": "Espelho com batente para trinco 1529",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1531",
+    "desc": "Contra fechadura com batente para fechaduras 1520/1520-T",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1570",
+    "desc": "Bate-fecha para janela vidro/vidro",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1570-PR",
+    "desc": "Bate-fecha de pressão para vidro laminado",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1571",
+    "desc": "Bate-fecha para janela vidro/alvenaria",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1571-PR",
+    "desc": "Bate-fecha de pressão para vidro laminado",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1800",
+    "desc": "Trinco de pressão",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1800-A",
+    "desc": "Trinco de pressão esquerdo/direito",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1800-AT",
+    "desc": "Trinco de pressão lateral",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1800-B",
+    "desc": "Batente de pressão",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1800-C",
+    "desc": "Contra trinco de pressão",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1800-M",
+    "desc": "Mini trinco de pressão",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1800-C-MP",
+    "desc": "Mini contra trinco de pressão",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1801",
+    "desc": "Espelho para trinco 1523",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1801-A",
+    "desc": "Espelho para trinco de piso",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1801-B",
+    "desc": "Espelho para trinco de piso com furo deslocado",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1801-M",
+    "desc": "Mini espelho para trinco 1523",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1802",
+    "desc": "Porta cadeado",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1802-D",
+    "desc": "Porta cadeado duplo",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1871",
+    "desc": "Fixador de porta para rodapé",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1872",
+    "desc": "Fixador de porta para piso",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "1973-8/10",
+    "desc": "Suporte para prateleira de 8 e 10 mm",
+    "line": "Santa Marina"
+  },
+  {
+    "ref": "3210",
+    "desc": "Fechadura para porta de bater",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3211",
+    "desc": "Contra fechadura com batente para 3210 e 3214",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3212",
+    "desc": "Contra fechadura sem batente para 3210 e 3214",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3212-PR",
+    "desc": "Contra fechadura de pressão para fechadura 3214-PR",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3214",
+    "desc": "Fechadura sem tambor externo para porta de bater",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3214-PR",
+    "desc": "Fechadura de pressão para porta de bater",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3230",
+    "desc": "Espelho com batente para 3210, 3214, 3530 e 3532",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3232",
+    "desc": "Espelho sem batente para 3210, 3214, 3530 e 3532",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3530",
+    "desc": "Fechadura para porta de correr",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3532",
+    "desc": "Fechadura sem tambor externo para porta e janela de correr",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3532-PR",
+    "desc": "Fechadura de pressão para janela de correr",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3534",
+    "desc": "Contra fechadura para fechadura 3530",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3536",
+    "desc": "Contra fechadura para fechadura 3532",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3536-90",
+    "desc": "Contra fechadura p/ 3532 c/ fechamento 90º",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3536-PR",
+    "desc": "Contra fechadura de pressão para fechadura 3532-PR",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3211-M",
+    "desc": "Mini contra fechadura com batente para 3214-M",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3212-M",
+    "desc": "Mini contra fechadura sem batente para 3214-M",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3214-M",
+    "desc": "Mini fechadura sem tambor externo para janela de bater",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3230-M",
+    "desc": "Mini espelho com batente para fechadura 3214-M",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3230-MC",
+    "desc": "Mini espelho com batente para fechadura 3532-M",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3232-M",
+    "desc": "Mini espelho sem batente para fechadura 3214-M",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3232-MC",
+    "desc": "Mini espelho sem batente para fechadura 3532-M",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3532-M",
+    "desc": "Mini fechadura sem tambor externo para janela e vitrine de correr",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "3536-M",
+    "desc": "Mini contra fechadura para fechadura 3532-M",
+    "line": "Linha 3000"
+  },
+  {
+    "ref": "PX-RD-RET",
+    "desc": "Puxador reto duplo perfil retangular",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "PX-RS",
+    "desc": "Puxador reto simples perfil redondo",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "PX-RS-RET",
+    "desc": "Puxador reto simples perfil retangular",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "PX-RD",
+    "desc": "Puxador reto duplo perfil redondo",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1605",
+    "desc": "Puxador vidro temperado (115mm diâmetro)",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1606",
+    "desc": "Puxador concha (100mm diâmetro)",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1607",
+    "desc": "Puxador de madeira",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1629-B",
+    "desc": "Puxador para box",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1629-J",
+    "desc": "Puxador para janela",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1629-MJ",
+    "desc": "Mini puxador para armário e janela",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1636",
+    "desc": "Prolongador para puxador de vidro",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "1641",
+    "desc": "Barra de apoio e segurança",
+    "line": "Puxadores"
+  },
+  {
+    "ref": "DVA",
+    "desc": "Dobradiça Maxim-ar (VA)",
+    "line": "Maxim-ar"
+  },
+  {
+    "ref": "DVA-TQ",
+    "desc": "Dobradiça Maxim-ar (VA) sem recorte no vidro",
+    "line": "Maxim-ar"
+  },
+  {
+    "ref": "DVA-M-TQ",
+    "desc": "Mini dobradiça Maxim-ar (VA) sem recorte no vidro",
+    "line": "Maxim-ar"
+  },
+  {
+    "ref": "DVV",
+    "desc": "Dobradiça Maxim-ar (VV)",
+    "line": "Maxim-ar"
+  },
+  {
+    "ref": "Desc-VA",
+    "desc": "Descanso para haste V/A",
+    "line": "Maxim-ar"
+  },
+  {
+    "ref": "Desc-VA-3",
+    "desc": "Descanso para haste V/A -3",
+    "line": "Maxim-ar"
+  },
+  {
+    "ref": "Desc-VV",
+    "desc": "Descanso para haste V/V",
+    "line": "Maxim-ar"
+  },
+  {
+    "ref": "ACC-PINO-COMP",
+    "desc": "Jogo de pino completo para trincos",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-PINOS-TRINCOS",
+    "desc": "Pinos para trincos",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-TRAVA-MOLA",
+    "desc": "Trava com mola para trinco e haste maxim-ar",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-1404",
+    "desc": "Guia de nylon para porta de correr",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-1114",
+    "desc": "Pino para dobradiça 1114",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-1101",
+    "desc": "Pino para dobradiça 1101",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-1013",
+    "desc": "Pino para 1013",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-PARAFUSOS",
+    "desc": "Jogo de parafusos com porcas",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-NYLON-1115",
+    "desc": "Nylon para dobradiça 1115",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "ACC-NYLON-1114",
+    "desc": "Nylon para dobradiça 1114",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "PL-5050-PRO",
+    "desc": "Prolongador para guarda-corpo serviço pesado 50x50mm com regulagem",
+    "line": "Acessórios"
+  },
+  {
+    "ref": "COR-CROMADO",
+    "desc": "Opção de acabamento: Cromado",
+    "line": "Acabamento"
+  },
+  {
+    "ref": "COR-FOSCO",
+    "desc": "Opção de acabamento: Fosco",
+    "line": "Acabamento"
+  },
+  {
+    "ref": "COR-BRANCO",
+    "desc": "Opção de acabamento: Branco",
+    "line": "Acabamento"
+  },
+  {
+    "ref": "COR-PRETO",
+    "desc": "Opção de acabamento: Preto",
+    "line": "Acabamento"
+  },
+  {
+    "ref": "COR-BRONZE",
+    "desc": "Opção de acabamento: Bronze",
+    "line": "Acabamento"
+  },
+  {
+    "ref": "COR-MARROM",
+    "desc": "Opção de acabamento: Marrom",
+    "line": "Acabamento"
+  }
+]
