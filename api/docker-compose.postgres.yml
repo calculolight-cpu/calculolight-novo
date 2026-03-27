@@ -1,0 +1,22 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: calculolight-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: calculolight
+      POSTGRES_PASSWORD: calculolight
+      POSTGRES_DB: calculolight
+    ports:
+      - "5432:5432"
+    volumes:
+      - calculolight_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U calculolight -d calculolight"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  calculolight_pgdata:
